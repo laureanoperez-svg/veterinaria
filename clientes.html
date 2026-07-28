@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="./css/normalize.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+
+    <header>
+    <div class="header-flex">
+        <img src="./imagenes/pet_hueso.svg" alt="Logo El Dogo" class="logo-header">
+        <h1 class="titulo-header">Veterinaria "El Dogo"</h1>
+    </div>
+</header>
+
+    <nav class="menu">
+        <div class="contenedor">
+            <ul class="menu-flex">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./clientes.html" class="activo">Clientes</a></li>
+                <li><a href="./mascotas.html">Mascotas</a></li>
+                <li><a href="./productos.html">Productos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="contenedor sombra">
+        <div class="titulo-admin-flex">
+            <h2>Listado de Clientes</h2>
+            <button id="btn-nuevo-cliente" class="boton-admin">Cargar nuevo cliente</button>
+        </div>
+
+        <table class="tabla-admin">
+            <thead>
+                <tr>
+                    <th>ID / DNI</th>
+                    <th>Nombre y Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Dirección</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-clientes-body">
+                </tbody>
+        </table>
+    </main>
+
+    <dialog id="modal-cliente">
+        <form id="form-cliente" class="formulario-modal">
+            <h3 id="modal-titulo">Cargar Cliente</h3>
+            
+            <div class="campo-modal">
+                <label for="cliente-codigo">DNI / Identificación:</label>
+                <input type="text" id="cliente-codigo" placeholder="Ej: 30123456" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="cliente-nombre">Nombre y Apellido:</label>
+                <input type="text" id="cliente-nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="cliente-telefono">Teléfono / Celular:</label>
+                <input type="tel" id="cliente-telefono" placeholder="Ej: 3415551234" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="cliente-direccion">Dirección:</label>
+                <input type="text" id="cliente-direccion" placeholder="Ej: Av. San Martín 123" required>
+            </div>
+
+            <div class="form-botones">
+                <button type="button" id="btn-cancelar-cliente" class="boton-dialogo cancelar">Cancelar</button>
+                <button type="submit" class="boton-dialogo guardar">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>Veterinaria "El Dogo" - Todos los derechos reservados - 2026</p>
+    </footer>
+
+    <script type="module" src="./controladores/lista-clientes.js"></script>
+</body>
+</html>

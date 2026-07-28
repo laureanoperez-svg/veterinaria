@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascotas</title>
+    <link rel="stylesheet" href="./css/normalize.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+    <header>
+    <div class="header-flex">
+        <img src="./imagenes/pet_hueso.svg" alt="Logo El Dogo" class="logo-header">
+        <h1 class="titulo-header">Veterinaria "El Dogo"</h1>
+    </div>
+</header>
+
+    <nav class="menu">
+        <div class="contenedor">
+            <ul class="menu-flex">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./clientes.html">Clientes</a></li>
+                <li><a href="./mascotas.html" class="activo">Mascotas</a></li>
+                <li><a href="./productos.html">Productos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="contenedor sombra">
+        <div class="titulo-admin-flex">
+            <h2>Listado de Mascotas</h2>
+            <button id="btn-nueva-mascota" class="boton-admin">
+                Cargar nueva mascota
+            </button>
+        </div>
+
+        <section class="servicios" id="seccion-tabla-mascotas">
+            <table class="tabla-admin">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Especie / Raza</th>
+                        <th>Edad</th>
+                        <th>Estado de Salud</th>
+                        <th>Dueño / Cliente Asociado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-mascotas">
+                    </tbody>
+            </table>
+        </section>   
+    </main>
+
+    <dialog id="dialogo-mascota">
+        <form id="form-mascota" class="formulario-modal">
+            <h3 id="dialogo-titulo-mascota">Cargar Mascota</h3>
+
+            <input type="hidden" id="mas-id" name="id">
+
+            <div class="campo-modal">
+                <label for="mas-nombre">Nombre de la Mascota:</label>
+                <input type="text" id="mas-nombre" name="nombre" placeholder="Ej: Rocco" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="mas-especie">Especie:</label>
+                <input type="text" id="mas-especie" name="especie" placeholder="Ej: Perro, Gato, Ave..." required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="mas-raza">Raza:</label>
+                <input type="text" id="mas-raza" name="raza" placeholder="Ej: Dogo Argentino, Mestizo..." required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="mas-edad">Edad (años):</label>
+                <input type="number" id="mas-edad" name="edad" min="0" placeholder="Ej: 3" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="mas-salud">Estado de Salud / Observaciones:</label>
+                <input type="text" id="mas-salud" name="salud" placeholder="Ej: Vacunas al día, Alergias..." required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="mas-dueno">Dueño / Cliente Asociado:</label>
+                <select id="mas-dueno" name="clienteId" required>
+                    <option value="">Seleccionar Dueño</option>
+                    </select>
+            </div>
+
+            <div class="form-botones">
+                <button type="submit" class="boton-dialogo guardar">Guardar</button>
+                <button type="button" id="btn-cancelar-mascota" class="boton-dialogo cancelar">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>Veterinaria "El Dogo" - Todos los derechos reservados - 2026</p>
+    </footer>
+
+    <script type="module" src="./controladores/lista-mascotas.js"></script>
+</body>
+</html>

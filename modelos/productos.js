@@ -1,41 +1,80 @@
-export const productos = [
-    {
-        codigo: 103,
-        nombre: 'iPhone SE',
-        descripcion: {
-            procesador: 'A13 Bionic',
-            almacenamiento: '128 GB',
-            camaras: '7 Mp / 12 Mp',
-            pantalla: '4,7 IPS Retina',
-        },
-        precio: 1749999,
-        imagen: 'iPhone-SE-Black.jpg',
-        categoria: 'Telefonía'
-    },
-    {
-        codigo: 102,
-        nombre: 'Motorola Moto G-100',
-        descripcion: {
-            procesador: 'Octa Core (3,2 GHz)',
-            almacenamiento: '128 GB',
-            camaras: '13 Mp / 64 Mp',
-            pantalla: '6,7 FHD+ LTPS',
-        },
-        precio: 749999,
-        imagen: 'Motorola-Moto-G100.jpg',
-        categoria: 'Telefonía'
-    },
-    {
-        codigo: 104,
-        nombre: 'iPhone 11 Pro Max',
-        descripcion: {
-            procesador: 'Chip A13 Bionic',
-            almacenamiento: '256 GB',
-            camaras: '12 Mp / 12 Mp (Triple)',
-            pantalla: '5,8 Super Retina XDR - OLED Multi - Touch'
-        },
-        precio: 23289900,
-        imagen: 'Iphone-11-Pro-Max.jpg',
-        categoria: 'Telefonía'
+export class ModeloProductos {
+    constructor() {
+        this.keyStorage = 'productos_veterinaria';
+        localStorage.removeItem(this.keyStorage);
+        this.inicializarDatos();
     }
-]
+
+    inicializarDatos() {
+        if (!localStorage.getItem(this.keyStorage)) {
+            const productosIniciales = [
+                { 
+                    id: '1', 
+                    codigo: 'P-001', 
+                    nombre: 'Alimento Perro Adulto 15kg', 
+                    categoria: 'Alimentos', 
+                    precio: 28500, 
+                    stock: 5,
+                    imagen : './imagenes/alimentos-pets.png'
+                },
+                { 
+                    id: '2', 
+                    codigo: 'P-002', 
+                    nombre: 'Collar Regulable Mascotas', 
+                    categoria: 'Accesorios', 
+                    precio: 8200, 
+                    stock: 12,
+                    imagen: './imagenes/accesorios-pets.png'
+                },
+                { 
+                    id: '3', 
+                    codigo: 'P-003', 
+                    nombre: 'Pelota Cuerda Mordillo', 
+                    categoria: 'Juguetes', 
+                    precio: 3400, 
+                    stock: 8,
+                    imagen: './imagenes/juguete-pets.png'
+                }
+            ];
+            this.guardarEnStorage(productosIniciales);
+        }
+    }
+
+    obtenerTodos() {
+        return JSON.parse(localStorage.getItem(this.keyStorage)) || [];
+    }
+
+    guardarEnStorage(productos) {
+        localStorage.setItem(this.keyStorage, JSON.stringify(productos));
+    }
+
+    guardar(producto) {
+        const productos = this.obtenerTodos();
+        if (producto.id) {
+            const index = productos.findIndex(p => p.id === producto.id);
+            if (index !== -1) productos[index] = producto;
+        } else {
+            producto.id = Date.now().toString();
+            productos.push(producto);
+        }
+        this.guardarEnStorage(productos);
+    }
+
+    eliminar(id) {
+        const productos = this.obtenerTodos().filter(p => p.id !== id);
+        this.guardarEnStorage(productos);
+    }
+
+    // Método para simular compra y restar del Stock
+    comprar(id) {
+        const productos = this.obtenerTodos();
+        const producto = productos.find(p => p.id === id);
+
+        if (producto && producto.stock > 0) {
+            producto.stock -= 1;
+            this.guardarEnStorage(productos);
+            return { exito: true, stockRestante: producto.stock };
+        }
+        return { exito: false, mensaje: "Sin stock disponible" };
+    }
+}

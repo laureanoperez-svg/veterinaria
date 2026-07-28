@@ -3,128 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veterinaria "El Dogo"</title>
+    <title>Pet Shop - Veterinaria "El Dogo"</title>
     <link rel="stylesheet" href="./css/estilos.css">
 </head>
 <body>
     <header>
-        <h1>Veterinaria "El Dogo"</h1>
+        <div class="header-flex">
+            <img src="./imagenes/pet_hueso.svg" alt="Logo El Dogo" class="logo-header">
+            <h1 class="titulo-header">Veterinaria "El Dogo"</h1>
+        </div>
     </header>
+
     <nav class="menu">
         <div class="contenedor">
             <ul class="menu-flex">
-                <li><a href="./">Inicio</a></li>
-                <li><a href="./nosotros.html">Nosotros</a></li>
-                <li><a href="./productos.html">Productos</a></li>
-                <li><a href="./contactenos.html">Contáctenos</a></li>
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./clientes.html">Clientes</a></li>
+                <li><a href="./mascotas.html">Mascotas</a></li>
+                <li><a href="./productos.html" class="activo">Productos</a></li>
             </ul>
         </div>
     </nav>
+
     <main class="contenedor sombra">
         <div class="titulo-admin-flex">
-            <h2>Listado de productos</h2>
-            <button id="btn-nuevo-producto" class="boton-admin">
-                Cargar nuevo producto
-            </button>
+            <h2>Pet Shop & Accesorios</h2>
+            <button id="btn-nuevo-producto" class="boton-admin">+ Agregar Producto</button>
         </div>
 
-        <section class="servicios" id="lista-productos">
-
-        </section>   
-        
-        <!-- Carrito de compras -->
-         <section class="carrito">
-            <h3>Carrito de compras</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código</th>
-                        <th>Nombre</th>
-                        <th>Cantidad</th>
-                        <th>Precio</th>
-                        <th>Importe</th>
-                    </tr>
-                </thead>
-                <tbody id="lista-tabla">                    
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3"></td>
-                        <td>Total</td>
-                        <td>$ <span id="total"></span>.-</td>
-                    </tr>
-                </tfoot>
-            </table>
-         </section>
-        
-
+        <div id="contenedor-productos" class="grilla-productos">
+            </div>
     </main>
 
-
-
-    <!-- Diálogo modal para cargar / modificar productos -->
-    <dialog id="dialogo-producto">
+    <dialog id="modal-producto">
         <form id="form-producto" class="formulario-modal">
-            <h3 id="dialogo-titulo">Cargar Producto</h3>
+            <h3 id="modal-titulo">Nuevo Producto</h3>
+            <input type="hidden" id="producto-id">
 
             <div class="campo-modal">
-                <label for="prod-codigo">Código:</label>
-                <input type="number" id="prod-codigo" name="codigo" required>
+                <label for="codigo">Código:</label>
+                <input type="text" id="codigo" placeholder="Ej: P-001" required>
             </div>
-            <div class="campo-modal">
-                <label for="prod-nombre">Nombre:</label>
-                <input type="text" id="prod-nombre" name="codigo" required>
-            </div>
-            <div class="campo-modal">
-                <label for="prod-categoria">Categoría:</label>
-                <input type="text" id="prod-categoria" name="codigo" required>
-            </div>
-            <div class="campo-modal">
-                <label for="prod-precio">Precio ($):</label>
-                <input type="number" id="prod-precio" name="codigo" required>
-            </div>
-            <div class="campo-modal">
-                <label for="prod-imagen">Imagen (ej.: default.jpg):</label>
-                <input type="text" id="prod-imagen" name="codigo" required>
-            </div>
-            
-            <fieldset class="especificaciones-grupo">
-                <legend>Especificaciones</legend>
 
-                <div class="campo-modal">
-                    <label for="prod-procesador">Procesador:</label>
-                    <input type="text" id="prod-procesador">
-                </div>
-                <div class="campo-modal">
-                    <label for="prod-almacenamiento">Almacenamiento:</label>
-                    <input type="text" id="prod-almacenamiento">
-                </div>
-                <div class="campo-modal">
-                    <label for="prod-camaras">Cámaras:</label>
-                    <input type="text" id="prod-camaras">
-                </div>
-                <div class="campo-modal">
-                    <label for="prod-pantalla">Pantalla:</label>
-                    <input type="text" id="prod-pantalla">
-                </div>
-            </fieldset>
+            <div class="campo-modal">
+                <label for="nombre">Nombre del Producto:</label>
+                <input type="text" id="nombre" placeholder="Ej: Alimento Perro Adulto 15kg" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" required>
+                    <option value="">Seleccione una categoría</option>
+                    <option value="Alimentos">Alimentos</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Juguetes">Juguetes</option>
+                    <option value="Farmacia">Farmacia</option>
+                </select>
+            </div>
+
+            <div class="campo-modal">
+                <label for="precio">Precio ($):</label>
+                <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required>
+            </div>
+
+            <div class="campo-modal">
+                <label for="stock">Stock inicial:</label>
+                <input type="number" id="stock" placeholder="Ej: 10" required>
+            </div>
 
             <div class="form-botones">
-                <button type="submit" class="boton-dialogo guardar">Guardar</button>
                 <button type="button" id="btn-cancelar" class="boton-dialogo cancelar">Cancelar</button>
+                <button type="submit" class="boton-dialogo guardar">Guardar</button>
             </div>
-
         </form>
     </dialog>
 
+    <div id="modal-confirmar" class="modal-overlay">
+    <div class="modal-contenido">
+        <h3>¿Eliminar producto?</h3>
+        <p style="margin: 15px 0; color: #e2e8f0;">Esta acción no se puede deshacer.</p>
+        <div class="form-botones" style="justify-content: center;">
+            <button id="btn-cancelar-eliminar" type="button" class="boton-dialogo cancelar">Cancelar</button>
+            <button id="btn-confirmar-eliminar" type="button" class="boton-dialogo eliminar" style="background: #dc2626;">Eliminar</button>
+        </div>
+    </div>
+</div>
 
+    <div id="toast-notificacion" class="toast"></div>
 
     <footer>
-        <p>Veterinaria "El Dogo" - Todos los derechos reservados - 2026</p>
+        <p>2026 Veterinaria El Dogo - Todos los derechos reservados</p>
     </footer>
 
-    <!-- Scripts -->
     <script type="module" src="./controladores/lista-productos.js"></script>
-    <script src="./controladores/carrito-compras.js"></script>
 </body>
 </html>
